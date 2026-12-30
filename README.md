@@ -33,6 +33,13 @@ The two Linear SVMs are almost equal. I chose the balanced one because it misses
 67 of the 171 fake test jobs reuse a description from the training data. The last row leaves
 out all repeated descriptions, so it is the fairer estimate for new scams.
 
+| Model | Precision | Recall | F1 |
+|---|---|---|---|
+| Always "genuine" | 0.00 | 0.00 | 0.00 |
+| Random Forest | 1.00 | 0.64 | 0.78 |
+| Linear SVM (balanced, C=3) | 0.89 | 0.84 | 0.86 |
+| Same Linear SVM, only new descriptions | 0.81 | 0.73 | 0.77 |
+
 ## Limitations
 - Only 171 fake jobs in the test set.
 - One old dataset, not tested on recent postings.
