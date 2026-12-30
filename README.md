@@ -13,14 +13,22 @@ Download it from [Kaggle](https://www.kaggle.com/datasets/shivamb/real-or-fake-f
 4. Compared Logistic Regression, Linear SVM and Random Forest with 5-fold cross-validation.
 5. Tuned the best one (Linear SVM, balanced class weights) with GridSearchCV.
 
-## Results (fake class, test set)
+## Model comparison (fake class, 5-fold cross-validation)
+
+I used these scores, from the training data only, to choose the model.
 
 | Model | Precision | Recall | F1 |
 |---|---|---|---|
-| Always "genuine" | 0.00 | 0.00 | 0.00 |
-| Random Forest | 1.00 | 0.64 | 0.78 |
-| Linear SVM (balanced, C=3) | 0.89 | 0.84 | 0.86 |
-| Same Linear SVM, only new descriptions | 0.81 | 0.73 | 0.77 |
+| **Linear SVM (balanced)** | 0.849 | 0.812 | **0.829** |
+| Linear SVM | 0.955 | 0.723 | 0.822 |
+| Random Forest | 0.990 | 0.626 | 0.766 |
+| Random Forest (balanced) | 0.984 | 0.540 | 0.696 |
+| Logistic Regression (balanced) | 0.550 | 0.874 | 0.675 |
+| Logistic Regression | 0.942 | 0.450 | 0.609 |
+
+The two Linear SVMs are almost equal. I chose the balanced one because it misses fewer fake jobs.
+
+## Final results (fake class, test set)
 
 67 of the 171 fake test jobs reuse a description from the training data. The last row leaves
 out all repeated descriptions, so it is the fairer estimate for new scams.
